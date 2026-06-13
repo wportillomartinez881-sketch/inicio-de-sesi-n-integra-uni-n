@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integra Unión - Banca en Línea</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f3f6fa;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.login-container{
+    background:white;
+    padding:30px;
+    width:350px;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(0,0,0,0.15);
+}
+
+.logo{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.logo h1{
+    color:#005baa;
+    margin:0;
+}
+
+.logo p{
+    color:#666;
+    margin-top:5px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+    box-sizing:border-box;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#005baa;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+button:disabled{
+    opacity:0.7;
+    cursor:not-allowed;
+}
+
+#mensaje{
+    text-align:center;
+    margin-top:15px;
+    font-weight:bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="login-container">
+
+```
+<div class="logo">
+    <h1>Integra Unión</h1>
+    <p>Banca en Línea</p>
+</div>
+
+<input type="text" id="usuario" placeholder="Número de socio">
+
+<input type="password" id="password" placeholder="Contraseña">
+
+<button onclick="iniciarSesion()">
+    Iniciar Sesión
+</button>
+
+<p id="mensaje"></p>
+```
+
+</div>
+
+<script>
+
+let intentos = 0;
+let bloqueado = false;
+
+function iniciarSesion(){
+
+    if(bloqueado){
+        return;
+    }
+
+    let usuario = document.getElementById("usuario").value;
+    let password = document.getElementById("password").value;
+    let mensaje = document.getElementById("mensaje");
+    let boton = document.querySelector("button");
+
+    boton.disabled = true;
+    boton.textContent = "Verificando credenciales...";
+
+    mensaje.style.color = "#666";
+    mensaje.textContent = "Validando información...";
+
+    setTimeout(() => {
+
+        if(usuario === "10001" && password === "integra2026"){
+
+            mensaje.style.color = "green";
+            mensaje.textContent = "Acceso autorizado. Redirigiendo...";
+
+            setTimeout(() => {
+                window.location.href = "https://sites.google.com/view/paneldelcliente?usp=sharing";
+            }, 1500);
+
+        }else{
+
+            intentos++;
+
+            mensaje.style.color = "red";
+
+            if(intentos >= 3){
+
+                bloqueado = true;
+
+                mensaje.textContent =
+                "Acceso temporalmente bloqueado. Espere 30 segundos.";
+
+                let segundos = 30;
+
+                let cuenta = setInterval(() => {
+
+                    segundos--;
+
+                    mensaje.textContent =
+                    `Acceso bloqueado. Intente nuevamente en ${segundos} segundos`;
+
+                    if(segundos <= 0){
+
+                        clearInterval(cuenta);
+
+                        bloqueado = false;
+                        intentos = 0;
+
+                        mensaje.style.color = "green";
+                        mensaje.textContent =
+                        "Puede volver a intentar iniciar sesión.";
+
+                    }
+
+                }, 1000);
+
+            }else{
+
+                mensaje.textContent =
+                `Número de socio o contraseña incorrectos. Intento ${intentos}/3`;
+
+            }
+
+            boton.disabled = false;
+            boton.textContent = "Iniciar Sesión";
+        }
+
+    }, 2000);
+}
+
+</script>
+
+</body>
+</html>
